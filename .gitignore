@@ -1,1 +1,28 @@
-/node_modules
+# Dependencies
+node_modules/
+vendor/
+
+# Build / cache
+.sass-cache/
+*.scssc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Env / secrets
+.env
+.env.*
+*.local
+
+# Python (leftover)
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*
