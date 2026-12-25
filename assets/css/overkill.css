@@ -1,142 +1,129 @@
-/*! OverWatch - v0.1 - 2016-07-07
- * https://www.github.com/plummera/OverWatch//
-* Copyright (c) 2016 Anthony T. Plummer; Unlicensed for the free! */
+/* OverKill v3 — Precision Portfolio */
+:root {
+  --gold: #d4af37;
+  --black: #0a0a0a;
+  --dark: #111;
+  --text: #e8e8e8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
 
 body {
-  background-color: black;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--black);
+  color: var(--text);
   overflow-x: hidden;
 }
 
-html {
-  color: red;
-  font-family: fantasy;
-  text-align: center;
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,175,55,0.3);
 }
 
-p {
-  font-size: 2em;
+.nav .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.2em;
 }
 
-#intro {
-  text-align: center;
-  background: url("../images/b_g.png");
-  border: 1px solid;
-  border-radius: 20px;
-  margin-bottom: 2em;
-  padding: 2em 0.5em;
-}
+.nav ul { display: flex; list-style: none; gap: 1.5rem; }
+.nav a { color: var(--text); text-decoration: none; font-size: 0.9rem; }
+.nav a:hover { color: var(--gold); }
 
-#greeting {
-  box-sizing: border-box;
-  color: gold;
-  font-family: "Lato";
-  font-weight: bold;
-  height: auto;
-  letter-spacing: 0.3em;
-  padding-top: 0.5em;
-  text-align: center;
-  text-shadow: 0.3em 0.3em 0.3em #000;
-  top: 15%;
-  width: auto;
-  -webkit-font-smoothing: antialiased;
-}
-
-#greeting h1 {
-  font-size: 5em;
-}
-
-#greeting h2 {
-  font-size: 3em;
-}
-
-#greeting p {
-  color: white;
-  margin-top: 3em;
-}
-
-#scene0 {
-  background: url("../images/backgrounds/scene01.jpg");
-  background-size: cover;
-}
-
-#scene1 {
-  background: url("../images/b_g.png");
-  background-size: cover;
-}
-
-#scene2 {
-  background: url("../images/backgrounds/scene03.jpg");
-  background-size: cover;
-}
-
-#scene3 {
-  background: url("../images/backgrounds/scene04.jpg");
-  background-size: cover;
-}
-
-#scene4 {
-  background: url("../images/backgrounds/scene05.jpg");
-  background-size: cover;
-}
-
-#scene5 {
-  background: url("../images/backgrounds/scene06.jpg");
-  background-size: cover;
-}
-
-#scene6 {
-  background: url("../images/backgrounds/scene07.jpg");
-  background-size: cover;
-}
-
-.box1 {
-  background-color: gold;
-  color: black;
-  height: 2%;
-  top: 55%;
-}
-
-.navbar-default {
-  color: #555;
-  font-family: "Lato";
-  font-weight: 300;
-  font-size: 16px;
-  margin-bottom: 0px !important;
-  z-index: 2;
-  -webkit-font-smoothing: antialiased;
-}
-
-.no_overflow {
-  overflow: hidden;
-}
+.scenes { }
 
 .scene {
-  background: black;
-  color: gold;
-  font-size: 1em;
-  padding: 0%;
   height: 100vh;
-  width: 100%;
-  overflow: hidden;
-}
-.scene h1 {
-  font-size: -webkit-xxx-large;
-}
-.scene h2 {
-  font-size: x-large;
-}
-
-.scene > * {
-  height: 200%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 2rem;
+  background-size: cover;
+  background-position: center;
   position: relative;
-  top: -100%;
 }
 
-@media screen and (max-height: 800px) {
-  .scene {
-    height: 800px;
-    top: 0px !important;
-  }
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
 }
 
-/*# sourceMappingURL=overwatch.css.map */
+.scene .content {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.hero { background: url('../images/backgrounds/scene01.jpg') center/cover; }
+#scene-1 { background: url('../images/backgrounds/scene03.jpg') center/cover; }
+#scene-2 { background: url('../images/backgrounds/scene04.jpg') center/cover; }
+#scene-3 { background: url('../images/backgrounds/scene05.jpg') center/cover; }
+#scene-4 { background: url('../images/backgrounds/scene06.jpg') center/cover; }
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--gold); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1rem; color: var(--gold); }
+p { font-size: 1.15rem; line-height: 1.6; margin: 1rem 0; opacity: 0.9; }
+
+.btn {
+  display: inline-block;
+  margin: 1.5rem 0.5rem 0;
+  padding: 0.75rem 1.75rem;
+  background: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.grid, .services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.card {
+  background: rgba(0,0,0,0.65);
+  border: 1px solid rgba(212,175,55,0.25);
+  padding: 1.25rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
+.card h3 { color: var(--gold); margin-bottom: 0.5rem; }
+.card p { font-size: 0.95rem; margin: 0; }
+
+blockquote {
+  font-size: 1.8rem;
+  font-style: italic;
+  color: var(--gold);
+  margin: 1.5rem 0;
+}
+blockquote span { display: block; font-size: 1rem; margin-top: 0.5rem; opacity: 0.7; }
+
+@media (max-width: 768px) {
+  .nav ul { display: none; }
+  .scene { padding: 5rem 1rem 2rem; }
+}

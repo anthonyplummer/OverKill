@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Secure Payments Pipeline",
+    "description": "Hardened transaction systems drawing on Fiserv and Bank of America experience.",
+    "tags": ["InfoSec", "Payments", "Enterprise"]
+  },
+  {
+    "title": "Quant Execution Layer",
+    "description": "Practical quantification of theoretical capability — Python and R pipelines that do not miss.",
+    "tags": ["Quant", "Python", "R"]
+  },
+  {
+    "title": "Lab Protocol Automation",
+    "description": "Precision workflows for biomedical and high-integrity process environments.",
+    "tags": ["Lab", "Precision", "Automation"]
+  },
+  {
+    "title": "Enterprise Mapping",
+    "description": "End-to-end architecture that remains lightweight, portable, and scalable.",
+    "tags": ["Architecture", "Firebase", "Web"]
+  }
+]
